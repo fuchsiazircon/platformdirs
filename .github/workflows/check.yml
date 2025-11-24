@@ -74,7 +74,7 @@ jobs:
           os.rename(f"report{os.sep}.coverage.${{ matrix.py }}", f"report{os.sep}.coverage.${{ matrix.py }}-{sys.platform}")
         shell: python
       - name: Upload coverage data
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v5
         with:
           include-hidden-files: true
           name: coverage-${{ matrix.os }}-${{ matrix.py }}
@@ -109,7 +109,7 @@ jobs:
       - name: Combine and report coverage
         run: hatch run coverage:run
       - name: Upload HTML report
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v5
         with:
           name: html-report
           path: report/html
